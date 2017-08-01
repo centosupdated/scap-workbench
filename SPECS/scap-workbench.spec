@@ -1,8 +1,10 @@
-%{!?_pkgdocdir: %global _pkgdocdir %{_docdir}/%{name}-%{version}}
+# Somehow, _pkgdocdir is already defined and points to unversioned docs dir
+# RHEL 7.X uses versioned docs dir, hence the definition below
+%global _pkgdocdir %{_docdir}/%{name}-%{version}
 
 Name:       scap-workbench
-Version:    1.1.2
-Release:    1%{?dist}
+Version:    1.1.4
+Release:    5%{?dist}
 Summary:    Scanning, tailoring, editing and validation tool for SCAP content
 
 License:    GPLv3+
@@ -10,12 +12,17 @@ URL:        http://www.open-scap.org/tools/scap-workbench
 Source0:    https://github.com/OpenSCAP/scap-workbench/releases/download/%{version}/scap-workbench-%{version}.tar.bz2
 Group:      System Environment/Base
 
+Patch0:		downloading_message_stderr_1456429.patch
+
 BuildRequires:  cmake >= 2.6
 BuildRequires:  qt-devel >= 4.0.0
 
 BuildRequires:  openscap-devel >= 1.2.0
 BuildRequires:  openscap-utils >= 1.2.0
 Requires:       openscap-utils >= 1.2.0
+# to show number of selected rules in (default) profile and avoid segfaults
+# see https://github.com/OpenSCAP/scap-workbench/pull/98 for more info
+Requires:       openscap       >= 1.2.13
 # ssh to scan remote machines
 BuildRequires:  openssh-clients
 Requires:       openssh-clients
@@ -36,6 +43,7 @@ content. The tool is based on OpenSCAP library.
 
 %prep
 %setup -q
+%patch0 -p1
 
 %build
 %cmake -D CMAKE_INSTALL_DOCDIR=%{_pkgdocdir} .
@@ -58,8 +66,38 @@ make install DESTDIR=%{buildroot}
 %{_datadir}/appdata/scap-workbench.appdata.xml
 %doc %{_mandir}/man8/scap-workbench.8.gz
 %doc %{_pkgdocdir}/user_manual.html
+%doc %{_pkgdocdir}/COPYING
+%doc %{_pkgdocdir}/README.md
 
 %changelog
+* Thu Jun 01 2017 Wesley Ceraso Prudencio <wcerasop@redhat.com> - 1.1.4-5
+- Fixes resources downloading message bug
+
+* Fri Feb 10 2017 Watson Sato <wsato@redhat.com> 1.1.4-4
+- Fix dependency on OpenSCAP library
+
+* Thu Feb 09 2017 Watson Sato <wsato@redhat.com> 1.1.4-3
+- Set dependency on OpenSCAP to version 1.2.13 or later
+
+* Mon Feb 06 2017 Watson Sato <wsato@redhat.com> 1.1.4-2
+- Place docs in versioned docs dir
+
+* Fri Feb 03 2017 Watson Sato <wsato@redhat.com> 1.1.4-1
+- Updated to new upstream release 1.1.4 (rhbz#1404394)
+- UX improvements
+- Fixed fetch remote resources warning (rhbz#1367923)
+- Improved error message when scanning a remote machine in which openscap-scanner
+  is not installed (rhbz#1368463)
+- Fixed search on disabled item (rhbz#1368493)
+- Fixed multi benchmark tailoring use case
+- Fixed a bug that caused tailored profiles to have titles duplicated (rhbz#1320197)
+- Fixed path of tailoring file in dry run output (rhbz#1368516)
+- Now Workbench doesn't allow edit of values with prohibitedChanges attribute
+- Added --version and --help command line options (rhbz#1368527)
+- Improved workflow of dry run execution (rhbz#1385549)
+- Check capabilities of oscap with propper arguments (rhbz#1368463)
+- Show number of selected rules in profile listing
+
 * Mon Jun 20 2016 Martin Preisler <mpreisle@redhat.com> 1.1.2-1
 - Updated to new upstream release 1.1.2
 
