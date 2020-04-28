@@ -2,13 +2,15 @@
 
 Name:       scap-workbench
 Version:    1.2.0
-Release:    3%{?dist}
+Release:    4%{?dist}
 Summary:    Scanning, tailoring, editing and validation tool for SCAP content
 
 License:    GPLv3+
 URL:        http://www.open-scap.org/tools/scap-workbench
 Source0:    https://github.com/OpenSCAP/scap-workbench/releases/download/%{version}/scap-workbench-%{version}.tar.bz2
 Patch1:     oscap_version_suffix.patch
+Patch2:     scap-workbench-1.2.1-missing-quotes.patch
+Patch3:     scap-workbench-1.2.1-no-spaces-in-temporary-file-names.patch
 Group:      System Environment/Base
 
 BuildRequires:  cmake >= 2.6
@@ -38,6 +40,8 @@ content. The tool is based on OpenSCAP library.
 %prep
 %setup -q
 %patch1 -p1
+%patch2 -p1
+%patch3 -p1
 
 %build
 %cmake -D CMAKE_INSTALL_DOCDIR=%{_pkgdocdir} .
@@ -64,6 +68,9 @@ make install DESTDIR=%{buildroot}
 %doc %{_pkgdocdir}/README.md
 
 %changelog
+* Tue Jan 28 2020 Jan Černý <jcerny@redhat.com> 1.2.0-4
+- Fix error messages in the diagnostics window (RHBZ#1781074)
+
 * Mon Oct 15 2018 Watson Yuuma Sato <wsato@redhat.com> - 1.2.0-3
 - Rebuilt to fix openscap dependency (RHBZ#1639405)
 
