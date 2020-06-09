@@ -2,7 +2,7 @@
 
 Name:       scap-workbench
 Version:    1.2.0
-Release:    4%{?dist}
+Release:    5%{?dist}
 Summary:    Scanning, tailoring, editing and validation tool for SCAP content
 
 License:    GPLv3+
@@ -11,6 +11,8 @@ Source0:    https://github.com/OpenSCAP/scap-workbench/releases/download/%{versi
 Patch1:     oscap_version_suffix.patch
 Patch2:     scap-workbench-1.2.1-missing-quotes.patch
 Patch3:     scap-workbench-1.2.1-no-spaces-in-temporary-file-names.patch
+Patch4:     scap-workbench-1.2.2-generate-result-based-remediation-from-tailored-profile.patch
+Patch5:     scap-workbench-1.2.2-ui_dimensions.patch
 Group:      System Environment/Base
 
 BuildRequires:  cmake >= 2.6
@@ -42,6 +44,8 @@ content. The tool is based on OpenSCAP library.
 %patch1 -p1
 %patch2 -p1
 %patch3 -p1
+%patch4 -p1
+%patch5 -p1
 
 %build
 %cmake -D CMAKE_INSTALL_DOCDIR=%{_pkgdocdir} .
@@ -68,6 +72,12 @@ make install DESTDIR=%{buildroot}
 %doc %{_pkgdocdir}/README.md
 
 %changelog
+* Wed May 27 2020 Matěj Týč <matyc@redhat.com> - 1.2.0-5
+- Adjust the GUI dimensions, so text fits to the screen (RHBZ#1743713)
+
+* Wed Apr 29 2020 Jan Černý <jcerny@redhat.com> - 1.2.0-5
+- Generate result-based remediation from tailored profile (RHBZ#1640715)
+
 * Tue Jan 28 2020 Jan Černý <jcerny@redhat.com> 1.2.0-4
 - Fix error messages in the diagnostics window (RHBZ#1781074)
 
