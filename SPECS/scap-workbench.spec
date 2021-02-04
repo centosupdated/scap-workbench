@@ -2,7 +2,7 @@
 
 Name:       scap-workbench
 Version:    1.2.0
-Release:    5%{?dist}
+Release:    6%{?dist}
 Summary:    Scanning, tailoring, editing and validation tool for SCAP content
 
 License:    GPLv3+
@@ -13,6 +13,8 @@ Patch2:     scap-workbench-1.2.1-missing-quotes.patch
 Patch3:     scap-workbench-1.2.1-no-spaces-in-temporary-file-names.patch
 Patch4:     scap-workbench-1.2.2-generate-result-based-remediation-from-tailored-profile.patch
 Patch5:     scap-workbench-1.2.2-ui_dimensions.patch
+Patch6:     scap-workbench-1.2.2-refactor_messages-PR_271.patch
+Patch7:     scap-workbench-1.2.2-remote_sudo-PR_270.patch
 Group:      System Environment/Base
 
 BuildRequires:  cmake >= 2.6
@@ -46,6 +48,8 @@ content. The tool is based on OpenSCAP library.
 %patch3 -p1
 %patch4 -p1
 %patch5 -p1
+%patch6 -p1
+%patch7 -p1
 
 %build
 %cmake -D CMAKE_INSTALL_DOCDIR=%{_pkgdocdir} .
@@ -72,6 +76,10 @@ make install DESTDIR=%{buildroot}
 %doc %{_pkgdocdir}/README.md
 
 %changelog
+* Mon Feb  1 14:38:24 CET 2021 Matej Tyc <matyc@redhat.com> - 1.2.0-6
+- Refactor handling of scanner messages.
+- Implement passwordless sudo support (RHBZ#1877522)
+
 * Wed May 27 2020 Matěj Týč <matyc@redhat.com> - 1.2.0-5
 - Adjust the GUI dimensions, so text fits to the screen (RHBZ#1743713)
 
