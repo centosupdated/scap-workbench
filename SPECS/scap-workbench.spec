@@ -2,7 +2,7 @@
 
 Name:       scap-workbench
 Version:    1.2.1
-Release:    11%{?dist}
+Release:    13%{?dist}
 Summary:    Scanning, tailoring, editing and validation tool for SCAP content
 
 License:    GPLv3+
@@ -12,6 +12,12 @@ Patch1: scap-workbench-1.2.2-fix-qt-deprecated-pr-259.patch
 Patch2: scap-workbench-1.2.2-replace-obsolete-Qstring-SkipEmptyParts-pr-266.patch
 Patch3: %{name}-gcc11.patch
 Patch4: scap-workbench-1.2.2-no-rpath-pr-285.patch
+Patch5: scap-workbench-1.2.2-fix-appdata-pr-288.diff
+Patch6: scap-workbench-1.2.2-fix-appdata-pr-295.patch
+Patch7: scap-workbench-1.2.2-generate-result-based-remediation-from-tailored-profile.patch
+Patch8: scap-workbench-1.2.2-ui_dimensions.patch
+Patch9: scap-workbench-1.2.2-refactor_messages-PR_271.patch
+Patch10: scap-workbench-1.2.2-remote_sudo-PR_270.patch
 
 BuildRequires:  cmake >= 2.6
 BuildRequires:  qt5-qtbase-devel >= 5.0.0
@@ -52,7 +58,7 @@ content. The tool is based on OpenSCAP library.
 
 %files
 %{_bindir}/scap-workbench
-%{_datadir}/applications/scap-workbench.desktop
+%{_datadir}/applications/org.open_scap.scap_workbench.desktop
 %{_datadir}/scap-workbench/*.png
 %{_datadir}/scap-workbench/translations/*
 %{_libexecdir}/scap-workbench-oscap.sh
@@ -60,14 +66,20 @@ content. The tool is based on OpenSCAP library.
 %{_libexecdir}/scap-workbench-rpm-extract.sh
 %{_datadir}/polkit-1/actions/scap-workbench-oscap.policy
 %{_datadir}/pixmaps/scap-workbench.png
-%{_datadir}/pixmaps/scap-workbench.svg
-%{_datadir}/appdata/scap-workbench.appdata.xml
+%{_datadir}/icons/hicolor/scalable/apps/scap-workbench.svg
+%{_datadir}/metainfo/org.open_scap.scap_workbench.appdata.xml
 %doc %{_mandir}/man8/scap-workbench.8.gz
 %doc %{_pkgdocdir}/user_manual.html
 %doc %{_pkgdocdir}/COPYING
 %doc %{_pkgdocdir}/README.md
 
 %changelog
+* Wed Dec 01 2021 Matej Tyc <matyc@redhat.com> - 1.2.1-13
+- Ported 1.2.2 patches that we are present in el8 packages (rhbz#2029381)
+
+* Mon Nov 08 2021 Evgenii Kolesnikov <ekolesni@redhat.com> - 1.2.1-12
+- Fix appdata (rhbz#2021212)
+
 * Tue Aug 10 2021 Mohan Boddu <mboddu@redhat.com> - 1.2.1-11
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
